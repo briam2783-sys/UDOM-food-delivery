@@ -1,0 +1,480 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>UDOM Bites</title>
+<meta name="claude:search" content="Website ya kuagiza chakula kwa wanafunzi wa Chuo Kikuu cha Dodoma (UDOM) yenye free delivery. Mwanafunzi anachagua college (CoED, Conservation, CNMS, Tiba, Humanities, Social, CIVE), anachagua vyakula, anajaza jina, namba ya simu na maelezo, anachagua njia ya malipo na kutuma oda kwa WhatsApp. Food delivery menu and ordering page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: kichwa chenye hero fupi -> hatua 1 chagua college -> hatua 2 menu yenye vichupo -> bar ya kikapu chini -> fomu ya oda kwenye sheet */
+:root{
+  --bg:#f5f7f3; --surface:#ffffff; --fg:#14211a; --muted:#5b6b61; --line:#dfe6df;
+  --brand:#c8351a; --brand-fg:#ffffff; --brand-soft:#fde9e3;
+  --leaf:#1d6b47; --leaf-soft:#e1f1e8; --sun:#f2a71b; --sun-soft:#fff3d6;
+  --shadow:0 8px 28px rgba(20,33,26,.12);
+  --display:'Bricolage Grotesque','Inter',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1712; --surface:#18231c; --fg:#eef3ee; --muted:#9db0a3; --line:#2a3a30;
+  --brand:#ee6a4c; --brand-fg:#1a0b07; --brand-soft:#3a1d16;
+  --leaf:#58c28a; --leaf-soft:#173325; --sun:#f5b73f; --sun-soft:#3a2d0f;
+  --shadow:0 8px 28px rgba(0,0,0,.45); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1712; --surface:#18231c; --fg:#eef3ee; --muted:#9db0a3; --line:#2a3a30;
+  --brand:#ee6a4c; --brand-fg:#1a0b07; --brand-soft:#3a1d16;
+  --leaf:#58c28a; --leaf-soft:#173325; --sun:#f5b73f; --sun-soft:#3a2d0f;
+  --shadow:0 8px 28px rgba(0,0,0,.45); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 var(--body);margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 110px}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.1}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:1.35rem;letter-spacing:-.02em}
+.logo b{color:var(--brand)}
+.wa-link{display:inline-flex;align-items:center;gap:8px;background:var(--leaf);color:#fff;text-decoration:none;
+  padding:9px 14px;border-radius:999px;font-weight:600;font-size:.9rem;white-space:nowrap}
+:root[data-theme="dark"] .wa-link{color:#0b1a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .wa-link{color:#0b1a12}}
+
+.hero{padding:22px 0 8px;display:grid;gap:14px}
+.hero h1{font-size:clamp(2rem,6.5vw,3.4rem);font-weight:800;letter-spacing:-.03em;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.hero p{margin:0;color:var(--muted);max-width:52ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px}
+.badge{background:var(--sun-soft);border:1px solid var(--sun);padding:5px 12px;border-radius:999px;font-weight:600;font-size:.85rem}
+.badge.g{background:var(--leaf-soft);border-color:var(--leaf)}
+
+.step{margin-top:30px}
+.step-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.step-h h2{font-size:1.45rem;font-weight:800}
+.step-h span{color:var(--muted);font-size:.92rem}
+
+.colleges{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.col{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px;text-align:left;
+  display:grid;gap:2px;min-width:0;transition:border-color .15s,transform .15s}
+.col:hover{border-color:var(--leaf)}
+.col strong{font-family:var(--display);font-size:1.15rem}
+.col small{color:var(--muted)}
+.col[aria-pressed="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.col[aria-pressed="true"] strong::after{content:" \2713";color:var(--brand)}
+.picked{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--leaf-soft);border:1px solid var(--leaf);font-weight:500}
+.picked.warn{background:var(--sun-soft);border-color:var(--sun)}
+
+.tools{display:grid;gap:10px;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+.search{width:100%;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.tab{flex:none;border:1.5px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.9rem}
+.tab[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+
+.cat-title{margin:22px 0 10px;font-size:1.2rem;font-weight:800}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;gap:12px;align-items:center;min-width:0}
+.ico{flex:none;width:56px;height:56px;border-radius:12px;background:var(--sun-soft);display:grid;place-items:center;font-size:1.9rem}
+.info{flex:1;min-width:0}
+.info h3{font-size:1.02rem;font-weight:600;font-family:var(--body)}
+.info p{margin:2px 0 4px;color:var(--muted);font-size:.84rem;line-height:1.35}
+.price{font-weight:600;font-variant-numeric:tabular-nums}
+.qty{display:flex;align-items:center;gap:6px;flex:none}
+.qty button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:700;font-size:1.1rem;line-height:1}
+.qty .add{width:auto;padding:0 14px;background:var(--brand);color:var(--brand-fg);border-color:var(--brand);font-size:.9rem}
+.qty output{min-width:20px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.none{color:var(--muted);padding:18px 0}
+
+footer{margin-top:40px;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem;display:grid;gap:4px}
+
+.cartbar{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));
+  background:var(--bg);border-top:1px solid var(--line);z-index:20}
+.cartbar button{display:flex;width:100%;max-width:980px;margin:0 auto;justify-content:space-between;align-items:center;gap:12px;
+  background:var(--brand);color:var(--brand-fg);border:0;border-radius:14px;padding:14px 18px;font-weight:600;font-size:1rem;box-shadow:var(--shadow)}
+.cartbar button:disabled{background:var(--line);color:var(--muted);box-shadow:none;cursor:not-allowed}
+
+.overlay{position:fixed;inset:0;background:rgba(5,12,8,.6);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:640px;max-height:94dvh;overflow-y:auto;border-radius:20px 20px 0 0;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));box-shadow:var(--shadow)}
+@media (min-width:700px){.overlay{align-items:center}.sheet{border-radius:20px;padding-inline:24px}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.sheet-h h2{font-size:1.5rem;font-weight:800}
+.x{border:1.5px solid var(--line);background:var(--surface);width:38px;height:38px;border-radius:10px;font-size:1.1rem}
+.lines{display:grid;gap:8px;margin:8px 0 12px}
+.line{display:flex;justify-content:space-between;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;align-items:center}
+.line .n{min-width:0;font-weight:500}
+.line .p{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600}
+.sum{display:grid;gap:4px;padding:12px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:14px}
+.sum div{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.sum .free{color:var(--leaf);font-weight:600}
+.sum .tot{font-family:var(--display);font-size:1.35rem;font-weight:800}
+
+.field{display:grid;gap:5px;margin-bottom:12px}
+.field label,.field .lab{font-weight:600;font-size:.92rem}
+.field input,.field textarea{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.field textarea{min-height:84px;resize:vertical}
+.field input[readonly]{background:var(--leaf-soft)}
+.err{color:var(--brand);font-size:.84rem;min-height:1.1em}
+
+.paybtn{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:var(--surface);
+  border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font-weight:500}
+.paybtn[aria-expanded="true"]{border-color:var(--leaf)}
+.paybtn .ch{transition:transform .2s}
+.paybtn[aria-expanded="true"] .ch{transform:rotate(180deg)}
+.payopts{display:grid;gap:8px;margin-top:8px}
+.payopt{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;text-align:left;width:100%}
+.payopt[aria-checked="true"]{border-color:var(--brand);background:var(--brand-soft)}
+.payopt .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted);margin-top:3px}
+.payopt[aria-checked="true"] .dot{border-color:var(--brand);background:radial-gradient(var(--brand) 45%,transparent 50%)}
+.payopt strong{display:block}
+.payopt small{color:var(--muted)}
+
+.stepper{display:flex;gap:6px;list-style:none;padding:0;margin:12px 0 8px}
+.stepper li{flex:1;text-align:center;font-size:.78rem;font-weight:600;padding:6px 4px;border-radius:8px;background:var(--surface);border:1.5px solid var(--line);color:var(--muted)}
+.stepper li.on{border-color:var(--sun);background:var(--sun-soft);color:var(--fg)}
+.stepper li.done{border-color:var(--leaf);background:var(--leaf-soft);color:var(--fg)}
+.paybox{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.paybox p{margin:0}
+.how{margin:0;padding-left:20px;display:grid;gap:4px;font-size:.92rem}
+.lipa{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sun-soft);border:1px solid var(--sun);border-radius:10px;padding:9px 12px}
+.lipa span{color:var(--muted);font-size:.85rem;min-width:84px}
+.lipa strong{font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.banks{display:flex;flex-wrap:wrap;gap:6px}
+.bank{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.85rem}
+.bank[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.lab2{font-weight:600;font-size:.92rem}
+.send{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;background:var(--leaf);color:#fff;text-decoration:none;
+  padding:15px;border-radius:14px;font-weight:600;font-size:1.05rem;border:0}
+:root[data-theme="dark"] .send{color:#0b1a12}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .send{color:#0b1a12}}
+.note{color:var(--muted);font-size:.85rem;margin:10px 0 0;text-align:center}
+.copy{background:none;border:1px solid currentColor;border-radius:8px;padding:2px 8px;font-size:.8rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo">UDOM <b>Bites</b></div>
+    <a class="wa-link" id="waTop" href="https://wa.me/255627970132" target="_blank" rel="noopener">WhatsApp 0627 970 132</a>
+  </header>
+
+  <section class="hero">
+    <div class="badges"><span class="badge g">Free delivery</span><span class="badge">Chuo Kikuu cha Dodoma</span><span class="badge">Vyakula vyote</span></div>
+    <h1>Njaa ya chuo? Chakula <em>kinakufuata</em> collegeni.</h1>
+    <p>Chagua college yako, chagua chakula, tuma oda kwa WhatsApp. Tunakuletea mpaka ulipo bila gharama ya usafiri.</p>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <div class="step-h"><h2 id="s1">1. Chagua college yako</h2><span>Ili tujue wapi pa kukuletea</span></div>
+    <div class="colleges" id="colleges"></div>
+    <div class="picked warn" id="picked" role="status">Bado hujachagua college. Gusa moja hapo juu.</div>
+  </section>
+
+  <section class="step" aria-labelledby="s2">
+    <div class="step-h"><h2 id="s2">2. Chagua chakula</h2><span>Bei ni za Tsh</span></div>
+    <div class="tools">
+      <input class="search" id="search" type="search" placeholder="Tafuta chakula (mf. chips, pilau, juisi)" aria-label="Tafuta chakula">
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div id="menu"></div>
+  </section>
+
+  <footer>
+    <div><strong>Oda kwa WhatsApp:</strong> <span id="numtxt">0627970132</span> <button class="copy" id="copyNum" type="button">Nakili</button></div>
+    <div><strong>Lipa Namba:</strong> 45738386</div>
+    <div>Free delivery kwa wanafunzi wote wa UDOM. Muda wa kufika hutegemea wingi wa oda.</div>
+  </footer>
+</div>
+
+<div class="cartbar"><button id="openCart" type="button" disabled><span id="cartCount">Kikapu kitupu</span><span id="cartTotal">Tsh 0</span></button></div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-h"><h2 id="sheetTitle">Oda yako</h2><button class="x" id="closeCart" type="button" aria-label="Funga">&#10005;</button></div>
+    <div class="lines" id="lines"></div>
+    <div class="sum">
+      <div><span>Jumla ya chakula</span><span id="sub">Tsh 0</span></div>
+      <div class="free"><span>Delivery</span><span>BURE</span></div>
+      <div class="tot"><span>Jumla ya kulipa</span><span id="tot">Tsh 0</span></div>
+    </div>
+
+    <div class="field"><label for="fName">Jina lako</label><input id="fName" autocomplete="name" placeholder="Mf. Briam Mushi"><div class="err" id="eName"></div></div>
+    <div class="field"><label for="fPhone">Namba ya simu</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mf. 0712345678"><div class="err" id="ePhone"></div></div>
+    <div class="field"><label for="fCollege">College</label><input id="fCollege" readonly></div>
+    <div class="field"><label for="fPlace">Unapoishi (hostel / chumba / jengo)</label><input id="fPlace" placeholder="Mf. Hostel Block C, chumba 214"><div class="err" id="ePlace"></div></div>
+
+    <div class="field">
+      <span class="lab" id="payLab">Njia ya malipo</span>
+      <button class="paybtn" id="payBtn" type="button" aria-expanded="false" aria-controls="payOpts" aria-labelledby="payLab payTxt">
+        <span id="payTxt">Gusa kuchagua njia ya malipo</span><span class="ch">&#9662;</span>
+      </button>
+      <div class="payopts" id="payOpts" role="radiogroup" aria-labelledby="payLab" hidden></div>
+      <div id="payFlow"></div>
+      <div class="err" id="ePay"></div>
+    </div>
+
+    <div class="field"><label for="fNote">Maelezo ya ziada (si lazima)</label><textarea id="fNote" placeholder="Mf. pilipili kidogo, bila kachumbari, nipigie nikifika getini"></textarea></div>
+
+    <a class="send" id="send" href="https://wa.me/255627970132" target="_blank" rel="noopener">Tuma oda kwa WhatsApp</a>
+    <p class="note">Oda inafunguka kwenye WhatsApp ikiwa imeandikwa tayari. Bonyeza Send ndipo itumwe. Tunahakiki malipo yako kabla ya kupeleka chakula. Namba: 0627970132</p>
+  </div>
+</div>
+
+<script>
+var WA='255627970132';
+var COLLEGES=[
+  {id:'CoED',n:'CoED',d:'College of Education'},
+  {id:'Conservation',n:'Conservation',d:'Conservation'},
+  {id:'CNMS',n:'CNMS',d:'Natural & Mathematical Sciences'},
+  {id:'Tiba',n:'Tiba',d:'Health Sciences (Tiba)'},
+  {id:'Humanities',n:'Humanities',d:'Humanities'},
+  {id:'Social',n:'Social',d:'Social Sciences'},
+  {id:'CIVE',n:'CIVE',d:'Informatics & Virtual Education'}
+];
+var CATS=[
+  ['kifungua','Kifungua kinywa'],['vikuu','Vyakula vikuu'],['chips','Chips na kukaanga'],['nyama','Nyama na kuku'],
+  ['fast','Fast food'],['vitafunio','Vitafunio'],['supu','Supu'],['vinywaji','Vinywaji'],['matunda','Matunda']
+];
+/* [id, kundi, jina, maelezo, bei, emoji] — bei zinaweza kubadilishwa hapa */
+var ITEMS=[
+  ['k1','kifungua','Chai ya maziwa','Chai ya moto ya maziwa',1000,'☕'],
+  ['k2','kifungua','Chapati (1)','Chapati laini ya moto',500,'🫓'],
+  ['k3','kifungua','Chai + chapati 2','Mchanganyiko wa asubuhi',2000,'🍵'],
+  ['k4','kifungua','Maandazi (3)','Maandazi ya nazi',1000,'🍩'],
+  ['k5','kifungua','Mayai ya kuchemsha (2)','Na chumvi na pilipili',1600,'🥚'],
+  ['k6','kifungua','Uji wa ulezi / mtama','Kikombe kikubwa',1000,'🥣'],
+  ['k7','kifungua','Chapati mayai (kibanzi)','Mayai ndani ya chapati',2500,'🍳'],
+  ['v1','vikuu','Wali maharage','Wali, maharage ya nazi, kachumbari',2500,'🍛'],
+  ['v2','vikuu','Wali nyama','Wali na mchuzi wa nyama',4000,'🍲'],
+  ['v3','vikuu','Wali kuku','Wali na kuku wa kuchoma au kupika',5000,'🍗'],
+  ['v4','vikuu','Wali samaki','Wali na samaki wa kukaanga',5000,'🐟'],
+  ['v5','vikuu','Wali dagaa','Wali na dagaa wa nazi',3000,'🍚'],
+  ['v6','vikuu','Ugali nyama','Ugali, nyama, mboga za majani',4000,'🥘'],
+  ['v7','vikuu','Ugali maharage','Ugali, maharage, mboga',2500,'🥘'],
+  ['v8','vikuu','Ugali samaki','Ugali na samaki wa kukaanga',5000,'🐠'],
+  ['v9','vikuu','Pilau nyama','Pilau ya nyama na kachumbari',4500,'🍛'],
+  ['v10','vikuu','Biriani kuku','Biriani yenye viungo',6000,'🍛'],
+  ['v11','vikuu','Chapati maharage','Chapati 2 na maharage',2500,'🫓'],
+  ['v12','vikuu','Makange kuku','Kuku wa makange na ndizi',6000,'🍗'],
+  ['v13','vikuu','Ndizi nyama','Ndizi za kupika na nyama',4000,'🍌'],
+  ['v14','vikuu','Makande','Mahindi na maharage',2000,'🌽'],
+  ['v15','vikuu','Mchemsho (mihogo / viazi)','Na mchuzi',2500,'🥔'],
+  ['c1','chips','Chips kavu','Chips za viazi, kachumbari, pilipili',2000,'🍟'],
+  ['c2','chips','Chips mayai','Mayai ya kukaanga ndani ya chips',3000,'🍳'],
+  ['c3','chips','Chips kuku (robo)','Chips na robo kuku',6000,'🍗'],
+  ['c4','chips','Chips samaki','Chips na samaki wa kukaanga',5500,'🐟'],
+  ['c5','chips','Chips mishkaki','Chips na mishkaki 2',5000,'🍢'],
+  ['c6','chips','Viazi karai','Viazi vya mchuzi wa karai',1500,'🥔'],
+  ['n1','nyama','Mishkaki (fimbo 3)','Nyama ya kuchoma',3000,'🍢'],
+  ['n2','nyama','Kuku choma (robo)','Na kachumbari',5000,'🍗'],
+  ['n3','nyama','Kuku choma (nusu)','Na kachumbari',9000,'🍗'],
+  ['n4','nyama','Nyama choma (nusu kilo)','Na kachumbari na ndizi',9000,'🥩'],
+  ['n5','nyama','Samaki choma','Samaki mzima wa kuchoma',8000,'🐟'],
+  ['n6','nyama','Kebab (2)','Kebab za nyama',2500,'🍢'],
+  ['f1','fast','Burger beef','Burger na chips ndogo',6000,'🍔'],
+  ['f2','fast','Burger kuku','Burger ya kuku na chips ndogo',6500,'🍔'],
+  ['f3','fast','Shawarma','Shawarma ya kuku',5000,'🌯'],
+  ['f4','fast','Pizza ndogo','Pizza ya nyama au kuku',9000,'🍕'],
+  ['f5','fast','Spaghetti nyama','Spaghetti na mchuzi wa nyama',4500,'🍝'],
+  ['f6','fast','Sandwich ya mayai','Sandwich yenye mboga',2500,'🥪'],
+  ['t1','vitafunio','Sambusa (3)','Sambusa za nyama',1500,'🥟'],
+  ['t2','vitafunio','Bagia (5)','Bagia za kunde',1000,'🧆'],
+  ['t3','vitafunio','Kachori (3)','Kachori za viazi',1500,'🧆'],
+  ['t4','vitafunio','Mihogo ya kukaanga','Na chachandu',1500,'🥔'],
+  ['t5','vitafunio','Popcorn','Kikombe kikubwa',1000,'🍿'],
+  ['t6','vitafunio','Keki (kipande)','Keki ya vanilla',1000,'🍰'],
+  ['s1','supu','Supu ya ndizi nyama','Supu ya moto',3500,'🍲'],
+  ['s2','supu','Supu ya kuku','Supu ya kuku ya moto',3500,'🍜'],
+  ['s3','supu','Supu ya utumbo','Supu ya utumbo wa ng’ombe',3000,'🍲'],
+  ['d1','vinywaji','Maji ya kunywa 1L','Baridi',1000,'💧'],
+  ['d2','vinywaji','Soda (500ml)','Coke, Fanta, Sprite',1000,'🥤'],
+  ['d3','vinywaji','Juisi ya matunda','Embe, parachichi, passion',2000,'🧃'],
+  ['d4','vinywaji','Juisi ya miwa','Safi ya miwa',1500,'🌿'],
+  ['d5','vinywaji','Maziwa fresh','Glasi kubwa',1500,'🥛'],
+  ['d6','vinywaji','Kahawa','Kahawa ya moto',1000,'☕'],
+  ['m1','matunda','Ndizi mbivu (3)','Ndizi za kuliwa',1000,'🍌'],
+  ['m2','matunda','Fruit salad','Matunda mchanganyiko',2500,'🍉'],
+  ['m3','matunda','Tikiti maji (kipande)','Tikiti baridi',1000,'🍉'],
+  ['m4','matunda','Machungwa (3)','Machungwa matamu',1000,'🍊'],
+  ['m5','matunda','Parachichi','Parachichi moja kubwa',1500,'🥑']
+];
+var PAYS=[
+  {id:'Lipa Namba (mitandao yote)',d:'Lipa Namba 45738386. Inafanya kazi kwa M-Pesa, Mixx by Yas, Airtel Money na HaloPesa.'},
+  {id:'M-Pesa',d:'Lipa kwa Vodacom M-Pesa kupitia Lipa Namba 45738386.'},
+  {id:'Mixx by Yas (Tigo Pesa)',d:'Lipa kwa Mixx by Yas kupitia Lipa Namba 45738386.'},
+  {id:'Airtel Money',d:'Lipa kwa Airtel Money kupitia Lipa Namba 45738386.'},
+  {id:'HaloPesa',d:'Lipa kwa HaloPesa kupitia Lipa Namba 45738386.'},
+  {id:'Benki (zote)',d:'CRDB, NMB, NBC, Stanbic, Equity, Exim na benki nyingine zote.'},
+  {id:'Cash (lipa ukipokea)',d:'Lipa pesa taslimu mpelekaji akikufikishia chakula.'}
+];
+var state={college:'',cat:'all',q:'',cart:{},pay:'',bank:'',txn:''};
+var LIPA='45738386';
+var BANKS=['CRDB','NMB','NBC','Stanbic','Equity','Exim','DCB','Absa','KCB','TCB','Azania','Benki nyingine'];
+var $=function(i){return document.getElementById(i)};
+function fmt(n){return 'Tsh '+n.toLocaleString('en-US')}
+function find(id){for(var i=0;i<ITEMS.length;i++)if(ITEMS[i][0]===id)return ITEMS[i]}
+
+function renderColleges(){
+  $('colleges').innerHTML=COLLEGES.map(function(c){
+    return '<button type="button" class="col" data-c="'+c.id+'" aria-pressed="'+(state.college===c.id)+'"><strong>'+c.n+'</strong><small>'+c.d+'</small></button>'}).join('');
+  var p=$('picked');
+  if(state.college){p.className='picked';p.textContent='Tunakuletea '+state.college+' bure kabisa. Free delivery.'}
+  else{p.className='picked warn';p.textContent='Bado hujachagua college. Gusa moja hapo juu.'}
+  $('fCollege').value=state.college;
+}
+function renderTabs(){
+  var all=[['all','Vyote']].concat(CATS);
+  $('tabs').innerHTML=all.map(function(c){return '<button type="button" class="tab" data-t="'+c[0]+'" aria-pressed="'+(state.cat===c[0])+'">'+c[1]+'</button>'}).join('');
+}
+function itemHTML(it){
+  var q=state.cart[it[0]]||0;
+  var ctl=q?'<button type="button" data-m="'+it[0]+'" aria-label="Punguza">&minus;</button><output>'+q+'</output><button type="button" data-p="'+it[0]+'" aria-label="Ongeza">+</button>'
+           :'<button type="button" class="add" data-p="'+it[0]+'">Ongeza</button>';
+  return '<div class="item"><div class="ico" aria-hidden="true">'+it[5]+'</div><div class="info"><h3>'+it[2]+'</h3><p>'+it[3]+'</p><span class="price">'+fmt(it[4])+'</span></div><div class="qty">'+ctl+'</div></div>';
+}
+function renderMenu(){
+  var q=state.q.trim().toLowerCase(),out='';
+  CATS.forEach(function(c){
+    if(state.cat!=='all'&&state.cat!==c[0])return;
+    var list=ITEMS.filter(function(i){return i[1]===c[0]&&(!q||(i[2]+' '+i[3]).toLowerCase().indexOf(q)>-1)});
+    if(!list.length)return;
+    out+='<h3 class="cat-title">'+c[1]+'</h3><div class="menu">'+list.map(itemHTML).join('')+'</div>';
+  });
+  $('menu').innerHTML=out||'<div class="none">Hakuna chakula kilichopatikana. Jaribu neno lingine.</div>';
+}
+function totals(){var n=0,t=0;for(var k in state.cart){var it=find(k);n+=state.cart[k];t+=it[4]*state.cart[k]}return{n:n,t:t}}
+function renderCart(){
+  var s=totals(),b=$('openCart');
+  b.disabled=!s.n;
+  $('cartCount').textContent=s.n?('Kikapu: vitu '+s.n+' • Kamilisha oda'):'Kikapu kitupu';
+  $('cartTotal').textContent=fmt(s.t);
+  $('sub').textContent=fmt(s.t);$('tot').textContent=fmt(s.t);
+  var h='';
+  for(var k in state.cart){var it=find(k),q=state.cart[k];
+    h+='<div class="line"><span class="n">'+it[2]+'</span><div class="qty"><button type="button" data-m="'+k+'" aria-label="Punguza">&minus;</button><output>'+q+'</output><button type="button" data-p="'+k+'" aria-label="Ongeza">+</button></div><span class="p">'+fmt(it[4]*q)+'</span></div>'}
+  $('lines').innerHTML=h||'<div class="none">Kikapu ni kitupu.</div>';
+  renderPayFlow();
+  updateLink();
+}
+function change(id,d){
+  var v=(state.cart[id]||0)+d;
+  if(v<=0)delete state.cart[id];else state.cart[id]=v;
+  renderMenu();renderCart();
+  if(!totals().n)$('overlay').hidden=true;
+}
+function renderPays(){
+  $('payOpts').innerHTML=PAYS.map(function(p){
+    return '<button type="button" class="payopt" role="radio" aria-checked="'+(state.pay===p.id)+'" data-pay="'+p.id+'"><span class="dot"></span><span><strong>'+p.id+'</strong><small>'+p.d+'</small></span></button>'}).join('');
+  $('payTxt').textContent=state.pay||'Gusa kuchagua njia ya malipo';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function isCash(){return state.pay.indexOf('Cash')===0}
+function isBank(){return state.pay.indexOf('Benki')===0}
+function payError(){
+  if(!state.pay)return 'Chagua njia ya malipo.';
+  if(isCash())return '';
+  if(isBank()&&!state.bank)return 'Chagua benki yako.';
+  if(state.txn.trim().length<6)return 'Lipa kwanza, kisha weka namba ya muamala (angalau herufi 6).';
+  return '';
+}
+function renderStepper(){
+  var el=$('payStepper');if(!el)return;
+  var ready=!payError(),labs=['Chagua njia',isCash()?'Lipa ukipokea':'Lipa','Thibitisha'];
+  var cur=ready?3:2;
+  el.innerHTML=labs.map(function(l,i){
+    var n=i+1,c=(n<cur||(n===3&&ready))?'done':(n===cur?'on':'');
+    return '<li class="'+c+'">'+(c==='done'?'✓ ':n+'. ')+l+'</li>'}).join('');
+}
+function renderPayFlow(){
+  var el=$('payFlow');
+  if(!state.pay){el.innerHTML='';return}
+  var amt=fmt(totals().t),h='<ol class="stepper" id="payStepper"></ol>';
+  if(isCash()){
+    h+='<div class="paybox"><p>Andaa <strong>'+amt+'</strong> pesa taslimu. Utalipa mpelekaji akikufikishia chakula. Hakuna hatua nyingine ya malipo.</p></div>';
+  }else{
+    var steps;
+    if(isBank()){
+      steps=['Fungua app ya '+(state.bank&&state.bank!=='Benki nyingine'?state.bank:'benki yako')+' (mf. SimBanking, NMB Mkononi, NBC Kiboko).',
+        'Chagua Lipa / Pay Merchant / Lipa Namba, kisha weka '+LIPA+' na kiasi '+amt+'.',
+        'Thibitisha kwa PIN, kisha nakili namba ya muamala (reference).',
+        'Iandike kwenye kisanduku hapa chini. App yako ikikataa, tuandikie WhatsApp tukupe akaunti ya benki.'];
+    }else{
+      var net=state.pay.indexOf('Lipa Namba')===0?'mtandao wako wa simu':state.pay;
+      steps=['Fungua menyu ya Lipa kwa Simu / Lipa Namba ya '+net+'.',
+        'Weka Lipa Namba '+LIPA+' na kiasi '+amt+'.',
+        'Thibitisha kwa PIN yako, kisha nakili namba ya muamala kwenye ujumbe wa uthibitisho.',
+        'Iandike kwenye kisanduku hapa chini.'];
+    }
+    h+='<div class="paybox">';
+    if(isBank())h+='<div class="lab2">Chagua benki yako</div><div class="banks">'+BANKS.map(function(b){return '<button type="button" class="bank" data-bank="'+b+'" aria-pressed="'+(state.bank===b)+'">'+b+'</button>'}).join('')+'</div>';
+    h+='<ol class="how">'+steps.map(function(s){return '<li>'+s+'</li>'}).join('')+'</ol>';
+    h+='<div class="lipa"><span>Lipa Namba</span><strong>'+LIPA+'</strong><button class="copy" id="copyLipa" type="button">Nakili</button></div>';
+    h+='<div class="lipa"><span>Kiasi cha kulipa</span><strong>'+amt+'</strong></div>';
+    h+='<div class="field"><label for="fTxn">Namba ya muamala (transaction ID)</label><input id="fTxn" value="'+esc(state.txn)+'" placeholder="Mf. QJK3A9XYZ1" autocomplete="off"></div>';
+    h+='</div>';
+  }
+  el.innerHTML=h;renderStepper();
+}
+function message(){
+  var s=totals(),L=[];
+  L.push('*OMBI LA CHAKULA - UDOM BITES*','');
+  L.push('Jina: '+$('fName').value.trim());
+  L.push('Simu: '+$('fPhone').value.trim());
+  L.push('College: '+state.college);
+  L.push('Mahali: '+$('fPlace').value.trim(),'');
+  L.push('*Oda:*');
+  for(var k in state.cart){var it=find(k);L.push('- '+it[2]+' x'+state.cart[k]+' = '+fmt(it[4]*state.cart[k]))}
+  L.push('','Delivery: BURE','*Jumla: '+fmt(s.t)+'*','Malipo: '+(state.pay||'-')+(isBank()&&state.bank?' ('+state.bank+')':''));
+  if(state.pay&&!isCash()){L.push('Lipa Namba: '+LIPA);L.push('Namba ya muamala: '+(state.txn.trim()||'-'))}
+  var n=$('fNote').value.trim();
+  if(n)L.push('Maelezo: '+n);
+  return L.join('\n');
+}
+function updateLink(){$('send').href='https://wa.me/'+WA+'?text='+encodeURIComponent(message())}
+function validate(){
+  var ok=true;
+  function e(id,m){$(id).textContent=m||'';if(m)ok=false}
+  e('eName',$('fName').value.trim().length<2?'Andika jina lako.':'');
+  e('ePhone',/^(0|\+?255)[67]\d{8}$/.test($('fPhone').value.replace(/\s/g,''))?'':'Andika namba sahihi ya simu, mf. 0712345678.');
+  e('ePlace',$('fPlace').value.trim().length<2?'Andika unapoishi ili tukufikishie.':'');
+  e('ePay',payError());
+  return ok;
+}
+
+document.addEventListener('click',function(ev){
+  var t=ev.target.closest('button,a');if(!t)return;
+  if(t.dataset.c){state.college=t.dataset.c;renderColleges();updateLink();return}
+  if(t.dataset.t){state.cat=t.dataset.t;renderTabs();renderMenu();return}
+  if(t.dataset.p){change(t.dataset.p,1);return}
+  if(t.dataset.m){change(t.dataset.m,-1);return}
+  if(t.dataset.pay){state.pay=t.dataset.pay;state.bank='';renderPays();renderPayFlow();$('ePay').textContent='';updateLink();return}
+  if(t.dataset.bank){state.bank=t.dataset.bank;renderPayFlow();$('ePay').textContent='';updateLink();return}
+  if(t.id==='copyLipa'){try{navigator.clipboard.writeText(LIPA).then(function(){t.textContent='Imenakiliwa'},function(){})}catch(e){}return}
+  if(t.id==='payBtn'){var o=$('payOpts').hidden;$('payOpts').hidden=!o;t.setAttribute('aria-expanded',String(o));return}
+  if(t.id==='openCart'){
+    if(!state.college){$('picked').className='picked warn';$('picked').textContent='Chagua college kwanza ili tujue wapi pa kukuletea.';
+      document.getElementById('s1').scrollIntoView({behavior:'smooth',block:'center'});return}
+    $('overlay').hidden=false;return}
+  if(t.id==='closeCart'){$('overlay').hidden=true;return}
+  if(t.id==='copyNum'){
+    var done=function(){t.textContent='Imenakiliwa'};
+    try{navigator.clipboard.writeText('0627970132').then(done,function(){})}catch(e){}
+    return}
+  if(t.id==='send'){
+    if(!validate()){ev.preventDefault();return}
+    updateLink();
+  }
+});
+$('overlay').addEventListener('click',function(ev){if(ev.target===this)this.hidden=true});
+document.addEventListener('keydown',function(ev){if(ev.key==='Escape')$('overlay').hidden=true});
+$('search').addEventListener('input',function(){state.q=this.value;renderMenu()});
+['fName','fPhone','fPlace','fNote'].forEach(function(i){$(i).addEventListener('input',updateLink)});
+document.addEventListener('input',function(ev){
+  if(ev.target.id==='fTxn'){state.txn=ev.target.value;renderStepper();updateLink();$('ePay').textContent=''}
+});
+
+renderColleges();renderTabs();renderMenu();renderPays();renderCart();
+</script>
+
+</body></html>
